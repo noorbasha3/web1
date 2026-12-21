@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7c5ed">
+<title>A Little Question for You 💗</title>
+<style>
+  :root { --pink:#ec3b9a; --purple:#9144d8; --ink:#8b4b83; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at 15% 15%, rgba(255,174,222,.82), transparent 48%),
+      radial-gradient(ellipse at 85% 30%, rgba(194,164,255,.76), transparent 48%),
+      linear-gradient(135deg,#f8c6e9,#f6dcfa 55%,#e8c8fb);
+  }
+  .page {
+    min-height:100svh; width:100%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding:42px 22px 58px; position:relative; isolation:isolate;
+  }
+  .page::before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.15;
+    background-image:radial-gradient(#fff 1px,transparent 1px);
+    background-size:22px 22px; z-index:-1;
+  }
+  .sparkles { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
+  .floaty { position:absolute; animation:drift linear infinite; opacity:.8; filter:drop-shadow(0 2px 2px #c46ba455); }
+  @keyframes drift { from { transform:translateY(110vh) rotate(0); } to { transform:translateY(-15vh) rotate(35deg); } }
+  .eyebrow { letter-spacing:.25em; font-size:.78rem; font-weight:800; color:#9652c7; margin-bottom:22px; }
+  h1 {
+    margin:0 0 22px; font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(2.55rem,9vw,4.3rem); line-height:1.05; font-style:italic;
+    background:linear-gradient(100deg,#e52e91,#9a39c9); color:transparent;
+    background-clip:text; -webkit-background-clip:text;
+  }
+  .subtitle { font-size:clamp(1rem,4vw,1.35rem); line-height:1.65; max-width:600px; margin:0 auto 42px; }
+  .choice {
+    display:flex; gap:0; align-items:center; justify-content:center;
+    background:#ffffffa8; border:1px solid #ffffffb8; border-radius:999px;
+    padding:5px; box-shadow:0 12px 35px #a84a9a20;
+  }
+  button {
+    border:0; border-radius:999px; padding:17px 38px; font-size:1.1rem;
+    font-weight:750; cursor:pointer; transition:transform .2s,box-shadow .2s;
+  }
+  button:active { transform:scale(.96); }
+  #yes { color:white; background:linear-gradient(120deg,#f044a0,#a33ed0); box-shadow:0 8px 22px #d33d9c44; }
+  #no { color:#88477f; background:transparent; position:relative; }
+  .hint { margin-top:36px; font-style:italic; font-size:.95rem; opacity:.85; }
+  .skip { margin-top:12px; color:#8a4d84; text-decoration:underline; cursor:pointer; font-style:italic; background:none; padding:5px; font-size:.95rem; }
+  .hidden { display:none !important; }
+  .balloon-title { margin-top:8px; }
+  .balloon {
+    width:190px; height:230px; border-radius:50% 50% 48% 48%;
+    border:0; background:radial-gradient(ellipse at 35% 25%,#ff91c4 0 12%,transparent 13%),#f64c9d;
+    margin:12px auto 0; position:relative; box-shadow:inset -14px -12px 22px #d82f8666,0 12px 25px #c33e8b22;
+    animation:bob 2.5s ease-in-out infinite;
+  }
+  .balloon::after { content:""; position:absolute; bottom:-13px; left:calc(50% - 11px); border-left:11px solid transparent; border-right:11px solid transparent; border-top:19px solid #f64c9d; }
+  .string { width:2px; height:64px; background:#d7a85c; margin:0 auto; transform:rotate(-8deg); }
+  @keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-12px) rotate(2deg)} }
+  .tap { margin-top:18px; font-size:1rem; }
+  .love-title { font-family:Georgia,serif; font-size:clamp(2rem,7vw,3rem); font-style:italic; color:#c52b9c; margin:10px 0 28px; }
+  .cat-wrap { width:min(78vw,420px); border:4px solid #ed4d9e; border-radius:28px; overflow:hidden; box-shadow:0 12px 30px #a93a8a33; background:#6b554c; }
+  .cat-wrap img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
+  .love-note { font-size:1.15rem; line-height:1.7; max-width:520px; margin:24px auto; }
+  .again { background:linear-gradient(120deg,#f044a0,#a33ed0); color:#fff; margin-top:10px; }
+  @media (max-height:700px) { .page{padding-top:28px;padding-bottom:28px}.subtitle{margin-bottom:26px} }
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+<main>
+  <section class="page" id="question">
+    <div class="eyebrow">A SMALL QUESTION</div>
+    <h1>Will you be mine?</h1>
+    <p class="subtitle">There's only one honest answer here — the other's a little shy and won't sit still long enough to be picked.</p>
+    <div class="choice">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No</button>
+    </div>
+    <p class="hint">nice try — say yes.</p>
+    <button class="skip" id="skip">Already sure? Skip ahead to get your surprise →</button>
+  </section>
+
+  <section class="page hidden" id="balloonPage">
+    <div class="eyebrow">GOOD CHOICE</div>
+    <h1 class="balloon-title">Pop it to find out</h1>
+    <p class="subtitle">One tap. That's all it takes.</p>
+    <button class="balloon" id="balloon" aria-label="Pop the pink balloon"></button>
+    <div class="string"></div>
+    <p class="tap">Tap the balloon 🎈</p>
+  </section>
+
+  <section class="page hidden" id="lovePage">
+    <div class="love-title">💗 Please be mine</div>
+    <div class="cat-wrap"><img src="muah_cat.gif" alt="A cute animated kitten sending a muah kiss"></div>
+    <p class="love-note">Sending you the biggest virtual kiss. You make my world sweeter every day. 💕</p>
+    <button class="again" id="again">Watch the surprise again</button>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const pages = ["question","balloonPage","lovePage"];
+  function show(id) { pages.forEach(p => $(p).classList.toggle("hidden",p!==id)); window.scrollTo({top:0,behavior:"smooth"}); }
+  $("yes").addEventListener("click",()=>show("balloonPage"));
+  $("skip").addEventListener("click",()=>show("lovePage"));
+  $("balloon").addEventListener("click",()=> {
+    $("balloon").style.transition="transform .22s, opacity .22s";
+    $("balloon").style.transform="scale(1.5)";
+    $("balloon").style.opacity="0";
+    setTimeout(()=>{ $("balloon").style.transform=""; $("balloon").style.opacity=""; show("lovePage"); },230);
+  });
+  $("again").addEventListener("click",()=>show("question"));
+  const no = $("no");
+  no.addEventListener("pointerenter",moveNo);
+  no.addEventListener("click",moveNo);
+  function moveNo() {
+    const dx=(Math.random()>.5?1:-1)*(55+Math.random()*65);
+    const dy=(Math.random()>.5?1:-1)*(25+Math.random()*45);
+    no.style.transform=`translate(${dx}px,${dy}px)`;
+  }
+  const emojis=["💗","💕","🍓","✨","💞","🌸"];
+  for(let i=0;i<24;i++){
+    const s=document.createElement("span"); s.className="floaty";
+    s.textContent=emojis[i%emojis.length];
+    s.style.left=(Math.random()*100)+"%";
+    s.style.fontSize=(13+Math.random()*15)+"px";
+    s.style.animationDuration=(12+Math.random()*18)+"s";
+    s.style.animationDelay=(-Math.random()*25)+"s";
+    $("sparkles").appendChild(s);
+  }
+</script>
+</body>
+</html>
